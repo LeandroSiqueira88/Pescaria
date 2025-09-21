@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil de {{ usuario.username }}{% endblock %}
+
+{% block content %}
+    <h1>Perfil de {{ usuario.username }}</h1>
+
+    <div class="perfil-info">
+        <h3>Estatísticas e Contribuições</h3>
+        <p>Total de capturas registradas: {{ capturas|length }}</p>
+        <p>Total de dicas compartilhadas: {{ dicas|length }}</p>
+    </div>
+
+    <hr>
+    <div class="perfil-secao">
+        <h3>Capturas Registradas</h3>
+        {% if capturas %}
+            <div class="capturas-grid">
+            {% for captura in capturas %}
+                <div class="captura-item">
+                    <h4>{{ captura.especie.nome_comum }}</h4>
+                    <p>Tamanho: {{ captura.tamanho }}</p>
+                    <p>Data: {{ captura.data_captura.strftime('%d/%m/%Y') }}</p>
+                    {% if captura.coordenadas_gps %}
+                    <p>Coordenadas: <a href="https://www.google.com/maps/search/?api=1&query={{ captura.coordenadas_gps }}" target="_blank">Ver no Google Maps</a></p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        {% else %}
+            <p>{{ usuario.username }} ainda não registrou nenhuma captura.</p>
+        {% endif %}
+    </div>
+    <hr>
+
+    <div class="perfil-secao">
+        <h3>Dicas Compartilhadas</h3>
+        {% if dicas %}
+            <ul class="lista-dicas">
+            {% for dica in dicas %}
+                <li>
+                    "{{ dica.dica }}"
+                    <small>({{ dica.data_criacao.strftime('%d/%m/%Y') }})</small>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>{{ usuario.username }} ainda não compartilhou nenhuma dica.</p>
+        {% endif %}
+    </div>
+{% endblock %}

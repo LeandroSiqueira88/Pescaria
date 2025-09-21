@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Local{% endblock %}
+
+{% block nav %}
+    <nav>
+        <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+        <a href="{{ url_for('main.gerenciar_peixes') }}">Gerenciar Peixes</a>
+        <a href="{{ url_for('main.gerenciar_locais') }}">Gerenciar Locais</a>
+        <a href="{{ url_for('main.adicionar_material') }}">Adicionar Material</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <h1>Adicionar Novo Local de Pesca</h1>
+    <a href="{{ url_for('main.gerenciar_locais') }}" class="btn">Voltar para a Lista</a>
+
+    <hr>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="nome_local">Nome do Local:</label>
+            <input type="text" id="nome_local" name="nome_local" required>
+        </div>
+        <div class="form-group">
+            <label for="coordenadas_gps">Coordenadas GPS:</label>
+            <input type="text" id="coordenadas_gps" name="coordenadas_gps">
+        </div>
+        <div class="form-group">
+            <label for="condicoes_ambientais">Condições Ambientais:</label>
+            <textarea id="condicoes_ambientais" name="condicoes_ambientais" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn">Salvar Local</button>
+    </form>
+{% endblock %}

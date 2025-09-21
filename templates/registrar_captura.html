@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Captura{% endblock %}
+
+{% block content %}
+    <h1>Registrar Nova Captura</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="especie">Espécie do Peixe:</label>
+            <select id="especie" name="especie" required>
+                <option value="">-- Selecione uma espécie --</option>
+                {% for especie in especies %}
+                    <option value="{{ especie.id }}">{{ especie.nome_comum }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="tamanho">Tamanho (ex: 45 cm):</label>
+            <input type="text" id="tamanho" name="tamanho" required>
+        </div>
+
+        <div class="form-group">
+            <label for="imagem">Enviar Imagem:</label>
+            <input type="file" id="imagem" name="imagem">
+        </div>
+
+        <div class="form-group">
+            <label for="descricao">Descrição (Local, detalhes da captura):</label>
+            <textarea id="descricao" name="descricao" rows="4"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="coordenadas_gps">Coordenadas GPS:</label>
+            <input type="text" id="coordenadas_gps" name="coordenadas_gps">
+        </div>
+
+        <button type="submit" class="btn">Registrar</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Peixes{% endblock %}
+
+{% block nav %}
+    <nav>
+        <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+        <a href="{{ url_for('main.gerenciar_peixes') }}">Gerenciar Peixes</a>
+        <a href="{{ url_for('main.adicionar_local') }}">Adicionar Local</a>
+        <a href="{{ url_for('main.adicionar_material') }}">Adicionar Material</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <h1>Gerenciar Espécies de Peixes</h1>
+    <a href="{{ url_for('main.admin_dashboard') }}" class="btn">Voltar para o Painel</a>
+    <a href="{{ url_for('main.adicionar_peixe') }}" class="btn">Adicionar Novo Peixe</a>
+
+    <hr>
+
+    {% if peixes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome Comum</th>
+                    <th>Nome Científico</th>
+                    <th>Habitat</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for peixe in peixes %}
+                <tr>
+                    <td>{{ peixe.id }}</td>
+                    <td>{{ peixe.nome_comum }}</td>
+                    <td>{{ peixe.nome_cientifico }}</td>
+                    <td>{{ peixe.habitat }}</td>
+                    <td>
+                        <a href="{{ url_for('main.editar_peixe', peixe_id=peixe.id) }}" class="btn btn-sm">Editar</a>
+                        <form action="{{ url_for('main.deletar_peixe', peixe_id=peixe.id) }}" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-excluir" onclick="return confirm('Tem certeza que deseja excluir {{ peixe.nome_comum }}?');">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum peixe cadastrado ainda.</p>
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Peixe{% endblock %}
+
+{% block content %}
+    <h1>Editar Peixe: {{ peixe.nome_comum }}</h1>
+    <a href="{{ url_for('main.gerenciar_peixes') }}" class="btn">Voltar para a Lista</a>
+
+    <hr>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="nome_comum">Nome Comum:</label>
+            <input type="text" id="nome_comum" name="nome_comum" value="{{ peixe.nome_comum }}" required>
+        </div>
+        <div class="form-group">
+            <label for="nome_cientifico">Nome Científico:</label>
+            <input type="text" id="nome_cientifico" name="nome_cientifico" value="{{ peixe.nome_cientifico }}">
+        </div>
+        <div class="form-group">
+            <label for="foto_url">URL da Foto:</label>
+            <input type="text" id="foto_url" name="foto_url" value="{{ peixe.foto_url }}">
+        </div>
+        <div class="form-group">
+            <label for="habitat">Habitat:</label>
+            <input type="text" id="habitat" name="habitat" value="{{ peixe.habitat }}">
+        </div>
+        <div class="form-group">
+            <label for="periodo_atividade">Período de Atividade:</label>
+            <input type="text" id="periodo_atividade" name="periodo_atividade" value="{{ peixe.periodo_atividade }}">
+        </div>
+        <div class="form-group">
+            <label for="tamanho_medio">Tamanho Médio:</label>
+            <input type="text" id="tamanho_medio" name="tamanho_medio" value="{{ peixe.tamanho_medio }}">
+        </div>
+        <button type="submit" class="btn">Atualizar Peixe</button>
+    </form>
+{% endblock %}

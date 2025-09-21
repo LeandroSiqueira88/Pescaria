@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Materiais de Pesca{% endblock %}
+
+{% block content %}
+    <h1>Materiais de Pesca</h1>
+    <p>Confira a lista completa de varas, linhas, iscas e técnicas de pesca.</p>
+
+    <hr>
+
+    {% if materiais %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Linha Recomendada</th>
+                    <th>Iscas Naturais</th>
+                    <th>Iscas Artificiais</th>
+                    <th>Técnicas de Pesca</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materiais %}
+                <tr>
+                    <td>{{ material.tipo }}</td>
+                    <td>{{ material.linha_recomendada }}</td>
+                    <td>{{ material.iscas_naturais }}</td>
+                    <td>{{ material.iscas_artificiais }}</td>
+                    <td>{{ material.tecnicas_pesca }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum material de pesca cadastrado ainda.</p>
+    {% endif %}
+{% endblock %}

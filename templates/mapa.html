@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Mapa de Pesca{% endblock %}
+
+{% block styles %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #map {
+            height: 500px !important;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .legend {
+            background: white;
+            padding: 6px 10px;
+            font-size: 14px;
+            line-height: 18px;
+            color: #333;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+        .legend img {
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        #btn-salvar {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #btn-salvar:hover {
+            background: #0056b3;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1>Mapa de Locais de Pesca</h1>
+    <p>Clique nos marcadores para ver os detalhes dos locais.</p>
+
+    <div id="map"></div>
+
+    <button id="btn-salvar">Registrar minha localização</button>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        console.log("Iniciando mapa...");
+
+        var map = L.map('map').setView([-15.7801, -47.9292], 5);
+
+        // Base OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Ícones
+        var userIcon = L.icon({
+            iconUrl: 'https://cdn.rawgit.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
+            shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+        var localIcon = L.icon({
+            iconUrl: 'https://cdn.rawgit.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+            shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+
+        var allMarkers = [];
+
+        // Pega geolocalização do usuário
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                var lat = position.coords.latitude;
+                var lon = position.coords.longitude;
+                console.log("Localização do usuário:", lat, lon);
+
+                var userMarker = L.marker([lat, lon], {icon: userIcon})
+                    .addTo(map)
+                    .bindPopup("📍 Você está aqui!").openPopup();
+                allMarkers.push(userMarker);
+
+                ajustarZoom();
+            }, function(error) {
+                console.warn("Erro ao obter localização:", error.message);
+            });
+        }
+
+        // Renderiza os locais cadastrados
+        {% for local in locais %}
+            var coordenadas = "{{ local.coordenadas_gps }}".split(',').map(Number);
+            if (coordenadas.length === 2 && !isNaN(coordenadas[0]) && !isNaN(coordenadas[1])) {
+                var localMarker = L.marker(coordenadas, {icon: localIcon})
+                    .addTo(map)
+                    .bindPopup("<b>{{ local.nome_local }}</b><br>Condições: {{ local.condicoes_ambientais }}");
+                allMarkers.push(localMarker);
+            }
+        {% endfor %}
+
+        // Ajusta zoom para englobar todos os pontos
+        function ajustarZoom() {
+            if (allMarkers.length > 0) {
+                var group = L.featureGroup(allMarkers);
+                map.fitBounds(group.getBounds().pad(0.2));
+            }
+        }
+
+        // Legenda
+        var legend = L.control({position: "bottomright"});
+        legend.onAdd = function (map) {
+            var div = L.DomUtil.create("div", "legend");
+            div.innerHTML += "<p><img src='https://cdn.rawgit.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png'/> Você</p>";
+            div.innerHTML += "<p><img src='https://cdn.rawgit.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png'/> Locais de Pesca</p>";
+            return div;
+        };
+        legend.addTo(map);
+
+        // Botão para salvar localização
+        document.getElementById("btn-salvar").addEventListener("click", function() {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+
+                    fetch("{{ url_for('main.salvar_localizacao') }}", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({ latitude: lat, longitude: lon })
+                    }).then(resp => resp.json())
+                      .then(data => alert(data.message))
+                      .catch(err => console.error("Erro ao salvar localização:", err));
+                });
+            } else {
+                alert("Seu navegador não suporta geolocalização.");
+            }
+        });
+    </script>
+{% endblock %}

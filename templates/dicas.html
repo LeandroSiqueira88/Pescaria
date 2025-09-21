@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dicas da Comunidade{% endblock %}
+
+{% block content %}
+    <h1>Dicas da Comunidade</h1>
+
+    {% if current_user.is_authenticated %}
+        <h3>Envie sua Dica</h3>
+        <form method="POST" class="dica-form">
+            <textarea name="dica" rows="4" placeholder="Escreva sua dica aqui..." required></textarea>
+            <button type="submit" class="btn">Enviar Dica</button>
+        </form>
+    {% else %}
+        <p>Faça <a href="{{ url_for('auth.login') }}">login</a> para enviar sua dica.</p>
+    {% endif %}
+
+    <hr>
+    <h3>Dicas de Pescadores</h3>
+    <div class="dicas-lista">
+        {% for dica in dicas %}
+            <div class="dica-item">
+                <p>"{{ dica.dica }}"</p>
+                <small>Enviado por: {{ dica.autor.username }} em {{ dica.data_criacao.strftime('%d/%m/%Y') }}</small>
+            </div>
+        {% else %}
+            <p>Ainda não há dicas na comunidade.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

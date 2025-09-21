@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Painel do Usuário{% endblock %}
+
+{% block content %}
+    <h1>Olá, {{ current_user.username }}!</h1>
+    <p>Bem-vindo ao seu painel de pescador. Aqui você pode gerenciar suas atividades e interagir com a comunidade.</p>
+    
+    <hr>
+    
+    <form action="{{ url_for('main.busca') }}" method="POST" class="search-form">
+        <input type="text" name="nome_peixe" placeholder="Busque por um peixe..." required>
+        <button type="submit" class="btn">Buscar</button>
+    </form>
+    
+    <div class="dashboard-grid">
+        <a href="{{ url_for('main.registrar_captura') }}" class="dashboard-card">
+            <h3>Registrar Captura</h3>
+            <p>Adicione um novo peixe à sua lista de capturas.</p>
+        </a>
+        
+        <a href="{{ url_for('main.dicas') }}" class="dashboard-card">
+            <h3>Dicas da Comunidade</h3>
+            <p>Compartilhe suas dicas ou veja as de outros pescadores.</p>
+        </a>
+        
+        <a href="{{ url_for('main.perfil', username=current_user.username) }}" class="dashboard-card">
+            <h3>Ver Meu Perfil</h3>
+            <p>Visualize seu histórico de capturas e suas dicas.</p>
+        </a>
+        
+        <a href="{{ url_for('main.adicionar_local_usuario') }}" class="dashboard-card">
+            <h3>Adicionar Local de Pesca</h3>
+            <p>Envie um local de pesca para aprovação.</p>
+        </a>
+    </div>
+
+    <div class="dashboard-secao">
+        <h2>Suas Últimas Capturas</h2>
+        {% if ultimas_capturas %}
+            <div class="capturas-grid">
+                {% for captura in ultimas_capturas %}
+                <div class="captura-item">
+                    {% if captura.imagem_url %}
+                        <img src="{{ captura.imagem_url }}" alt="Foto da Captura">
+                    {% endif %}
+                    <h4>{{ captura.especie.nome_comum }}</h4>
+                    <p>Tamanho: {{ captura.tamanho }}</p>
+                    <p>Descrição: {{ captura.descricao }}</p>
+                    <p>Data: {{ captura.data_captura.strftime('%d/%m/%Y') }}</p>
+                    
+                    {% if captura.coordenadas_gps %}
+                    <p>Coordenadas: <a href="https://www.google.com/maps/search/?api=1&query={{ captura.coordenadas_gps }}" target="_blank">Ver no Google Maps</a></p>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('main.editar_captura', id=captura.id) }}" class="btn btn-sm">Editar</a>
+                    <form action="{{ url_for('main.excluir_captura', id=captura.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-excluir" onclick="return confirm('Tem certeza que deseja excluir esta captura?');">Excluir</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Você ainda não registrou nenhuma captura. <a href="{{ url_for('main.registrar_captura') }}">Adicione uma agora!</a></p>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-secao">
+        <h2>Suas Últimas Dicas</h2>
+        {% if ultimas_dicas %}
+            <ul>
+                {% for dica in ultimas_dicas %}
+                    <li>"{{ dica.dica }}" em {{ dica.data_criacao.strftime('%d/%m/%Y') }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Você ainda não compartilhou nenhuma dica. <a href="{{ url_for('main.dicas') }}">Compartilhe sua experiência!</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

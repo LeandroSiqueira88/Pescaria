@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Painel do Administrador{% endblock %}
+
+{% block nav %}
+    <nav>
+        <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+        <a href="{{ url_for('main.gerenciar_peixes') }}">Gerenciar Peixes</a>
+        <a href="{{ url_for('main.adicionar_local') }}">Adicionar Local</a>
+        <a href="{{ url_for('main.adicionar_material') }}">Adicionar Material</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <h1>Painel do Administrador</h1>
+    <p>Gerencie o conteúdo do site e os usuários a partir daqui.</p>
+    
+    <hr>
+    
+    <div class="dashboard-grid">
+        <a href="{{ url_for('main.gerenciar_peixes') }}" class="dashboard-card">
+            <h3>Gerenciar Peixes</h3>
+            <p>Veja e edite as espécies de peixes cadastradas no sistema.</p>
+        </a>
+
+        <a href="{{ url_for('main.adicionar_local') }}" class="dashboard-card">
+            <h3>Adicionar Local</h3>
+            <p>Cadastre novos locais de pesca no mapa interativo.</p>
+        </a>
+
+        <a href="{{ url_for('main.adicionar_material') }}" class="dashboard-card">
+            <h3>Adicionar Material</h3>
+            <p>Registre novos equipamentos e materiais de pesca.</p>
+        </a>
+    </div>
+    <div class="dashboard-grid">
+    <a href="{{ url_for('main.gerenciar_peixes') }}" class="dashboard-card">
+        <h3>Gerenciar Peixes</h3>
+        <p>Veja e edite as espécies de peixes cadastradas no sistema.</p>
+    </a>
+
+    <a href="{{ url_for('main.gerenciar_locais') }}" class="dashboard-card">
+        <h3>Gerenciar Locais</h3>
+        <p>Cadastre e gerencie locais de pesca no mapa interativo.</p>
+    </a>
+    
+    <a href="{{ url_for('main.gerenciar_materiais') }}" class="dashboard-card">
+        <h3>Gerenciar Materiais</h3>
+        <p>Registre e gerencie equipamentos e materiais de pesca.</p>
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Peixe{% endblock %}
+
+{% block content %}
+    <h1>Adicionar Novo Peixe</h1>
+    <a href="{{ url_for('main.gerenciar_peixes') }}" class="btn">Voltar para a Lista</a>
+
+    <hr>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="nome_comum">Nome Comum:</label>
+            <input type="text" id="nome_comum" name="nome_comum" required>
+        </div>
+        <div class="form-group">
+            <label for="nome_cientifico">Nome Científico:</label>
+            <input type="text" id="nome_cientifico" name="nome_cientifico">
+        </div>
+        <div class="form-group">
+            <label for="foto_url">URL da Foto:</label>
+            <input type="text" id="foto_url" name="foto_url">
+        </div>
+        <div class="form-group">
+            <label for="habitat">Habitat:</label>
+            <input type="text" id="habitat" name="habitat">
+        </div>
+        <div class="form-group">
+            <label for="periodo_atividade">Período de Atividade:</label>
+            <input type="text" id="periodo_atividade" name="periodo_atividade">
+        </div>
+        <div class="form-group">
+            <label for="tamanho_medio">Tamanho Médio:</label>
+            <input type="text" id="tamanho_medio" name="tamanho_medio">
+        </div>
+        <button type="submit" class="btn">Salvar Peixe</button>
+    </form>
+{% endblock %}

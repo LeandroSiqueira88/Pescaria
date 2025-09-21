@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Material{% endblock %}
+
+{% block nav %}
+    <nav>
+        <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+        <a href="{{ url_for('main.gerenciar_peixes') }}">Gerenciar Peixes</a>
+        <a href="{{ url_for('main.gerenciar_locais') }}">Gerenciar Locais</a>
+        <a href="{{ url_for('main.gerenciar_materiais') }}">Gerenciar Materiais</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <h1>Editar Material de Pesca: {{ material.tipo }}</h1>
+    <a href="{{ url_for('main.gerenciar_materiais') }}" class="btn">Voltar para a Lista</a>
+
+    <hr>
+
+    <form method="POST">
+        <div class="form-group">
+            <label for="tipo">Tipo (Vara, Molinete, etc.):</label>
+            <input type="text" id="tipo" name="tipo" value="{{ material.tipo }}" required>
+        </div>
+        <div class="form-group">
+            <label for="linha_recomendada">Linha Recomendada:</label>
+            <input type="text" id="linha_recomendada" name="linha_recomendada" value="{{ material.linha_recomendada }}">
+        </div>
+        <div class="form-group">
+            <label for="iscas_naturais">Iscas Naturais:</label>
+            <textarea id="iscas_naturais" name="iscas_naturais" rows="2">{{ material.iscas_naturais }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="iscas_artificiais">Iscas Artificiais:</label>
+            <textarea id="iscas_artificiais" name="iscas_artificiais" rows="2">{{ material.iscas_artificiais }}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="tecnicas_pesca">Técnicas de Pesca:</label>
+            <textarea id="tecnicas_pesca" name="tecnicas_pesca" rows="2">{{ material.tecnicas_pesca }}</textarea>
+        </div>
+        <button type="submit" class="btn">Atualizar Material</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Locais{% endblock %}
+
+{% block content %}
+    <h1>Gerenciar Locais de Pesca</h1>
+    <a href="{{ url_for('main.admin_dashboard') }}" class="btn">Voltar para o Painel</a>
+    <a href="{{ url_for('main.adicionar_local') }}" class="btn">Adicionar Novo Local</a>
+    <a href="{{ url_for('main.adicionar_local') }}" class="btn">Adicionar Novo Local</a>
+
+    <hr>
+
+    {% if locais %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome do Local</th>
+                    <th>Coordenadas GPS</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for local in locais %}
+                <tr>
+                    <td>{{ local.id }}</td>
+                    <td>{{ local.nome_local }}</td>
+                    <td>{{ local.coordenadas_gps }}</td>
+                    <td>
+                        <a href="{{ url_for('main.editar_local', local_id=local.id) }}" class="btn btn-sm">Editar</a>
+                        <form action="{{ url_for('main.deletar_local', local_id=local.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-excluir" onclick="return confirm('Tem certeza que deseja excluir o local {{ local.nome_local }}?');">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum local de pesca cadastrado ainda.</p>
+    {% endif %}
+
+{% endblock %}

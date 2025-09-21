@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Minhas Capturas{% endblock %}
+
+{% block content %}
+    <h1>Minhas Capturas</h1>
+    <p>Aqui está o seu histórico completo de capturas.</p>
+    
+    <hr>
+    
+    <div class="capturas-grid">
+        {% if todas_capturas %}
+            {% for captura in todas_capturas %}
+            <div class="captura-item">
+                {% if captura.imagem_url %}
+                    <img src="{{ captura.imagem_url }}" alt="Foto da Captura">
+                {% endif %}
+                <h4>{{ captura.especie.nome_comum }}</h4>
+                <p>Tamanho: {{ captura.tamanho }}</p>
+                <p>Descrição: {{ captura.descricao }}</p>
+                <p>Data: {{ captura.data_captura.strftime('%d/%m/%Y') }}</p>
+                
+                {% if captura.coordenadas_gps %}
+                <p>Coordenadas: <a href="https://www.google.com/maps/search/?api=1&query={{ captura.coordenadas_gps }}" target="_blank">Ver no Google Maps</a></p>
+                {% endif %}
+                
+                <a href="{{ url_for('main.editar_captura', id=captura.id) }}" class="btn btn-sm">Editar</a>
+                <form action="{{ url_for('main.excluir_captura', id=captura.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-excluir" onclick="return confirm('Tem certeza que deseja excluir esta captura?');">Excluir</button>
+                </form>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Você ainda não registrou nenhuma captura. <a href="{{ url_for('main.registrar_captura') }}">Adicione uma agora!</a></p>
+        {% endif %}
+    </div>
+
+{% endblock %}

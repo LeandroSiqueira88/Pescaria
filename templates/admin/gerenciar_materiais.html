@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Materiais{% endblock %}
+
+{% block nav %}
+    <nav>
+        <a href="{{ url_for('main.admin_dashboard') }}">Painel Admin</a>
+        <a href="{{ url_for('main.gerenciar_peixes') }}">Gerenciar Peixes</a>
+        <a href="{{ url_for('main.gerenciar_locais') }}">Gerenciar Locais</a>
+        <a href="{{ url_for('main.gerenciar_materiais') }}">Gerenciar Materiais</a>
+        <a href="{{ url_for('auth.logout') }}">Sair</a>
+    </nav>
+{% endblock %}
+
+{% block content %}
+    <h1>Gerenciar Materiais de Pesca</h1>
+    <a href="{{ url_for('main.admin_dashboard') }}" class="btn">Voltar para o Painel</a>
+    <a href="{{ url_for('main.adicionar_material') }}" class="btn">Adicionar Novo Material</a>
+
+    <hr>
+
+    {% if materiais %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Linha Recomendada</th>
+                    <th>Iscas Artificiais</th>
+                    <th>Técnicas de Pesca</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for material in materiais %}
+                <tr>
+                    <td>{{ material.id }}</td>
+                    <td>{{ material.tipo }}</td>
+                    <td>{{ material.linha_recomendada }}</td>
+                    <td>{{ material.iscas_artificiais }}</td>
+                    <td>{{ material.tecnicas_pesca }}</td>
+                    <td>
+                        <a href="{{ url_for('main.editar_material', material_id=material.id) }}" class="btn btn-sm">Editar</a>
+                        <form action="{{ url_for('main.deletar_material', material_id=material.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-excluir" onclick="return confirm('Tem certeza que deseja excluir o material {{ material.tipo }}?');">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum material de pesca cadastrado ainda.</p>
+    {% endif %}
+
+{% endblock %}
